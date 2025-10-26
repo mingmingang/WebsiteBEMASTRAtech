@@ -20,7 +20,7 @@ function Navbar() {
           <ul className="nav-links">
             <li><a href="/home">Beranda</a></li>
             <li><a href="/tentang">Tentang Kami</a></li>
-            <li><a href="/divisi-kabinet">Divisi Kabinet</a></li>
+            <li><a href="/divisi-kabinet">Kabinet Dharmatara</a></li>
             <li><a href="/ormawa">Ormawa</a></li>
             {/* <li><a href="#">Layanan</a></li> */}
           </ul>

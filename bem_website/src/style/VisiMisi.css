@@ -1,0 +1,253 @@
+/* -- Pengaturan Dasar Section -- */
+.about-section {
+  position: relative;
+  background-color: #ffffff;
+  padding: 120px 0;
+  overflow: hidden; /* Mencegah elemen dekoratif keluar dari batas */
+}
+
+.container1 {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+/* -- Konten Sisi Kiri -- */
+.content-left {
+  flex: 1.1; /* Sedikit lebih lebar dari sisi kanan */
+}
+
+.pre-title {
+  color: #0D584D;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.section-title1 {
+  font-family: 'Poppins', serif;
+  color: #0D2C4A; /* Biru tua */
+  font-size: 3rem;
+  margin-bottom: 24px;
+}
+
+.vision-text {
+  font-family: 'Poppins', sans-serif;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.mission-title {
+  margin-top: 40px;
+}
+
+.mission-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 20px;
+  font-family: 'Poppins', sans-serif;
+  color: #555;
+  line-height: 1.7;
+}
+
+.mission-icon {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #FDF9E9;
+  color: #0D584D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.visi-icon {
+  width: 50px;           /* 4. Tentukan ukuran ikon yang pas. Sesuaikan nilai ini! */
+  height: auto;          /* Menjaga rasio aspek gambar */
+  flex-shrink: 0;        /* Mencegah ikon menyusut jika judulnya panjang */
+}
+
+
+/* -- Konten Sisi Kanan (Gambar) -- */
+.content-right {
+  flex: 0.9;
+}
+
+.image-container {
+  position: relative;
+}
+
+.team-photo {
+  width: 100%;
+  border-radius: 25px;
+  display: block;
+}
+
+.year-badge {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 160px;
+  height: 160px;
+  background-color: #fff;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.year-badge .year {
+  font-family: 'Poppins', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #F7D858;
+  line-height: 1.1;
+}
+
+.year-badge .org-name {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #0D2C4A;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+
+/* -- Elemen Dekoratif & Tambahan -- */
+.star-decoration {
+  position: absolute;
+  top: 80px;
+  left: 5%;
+  width: 100px;
+  opacity: 0.7;
+}
+
+.curved-arrow-decoration {
+  position: absolute;
+  top: 40px;
+  left: 30%;
+  width: 300px;
+  height: auto;
+  z-index: 0;
+}
+
+.scroll-to-top {
+  position: absolute;
+  bottom: 25px;
+  right: 25px;
+  width: 45px;
+  height: 45px;
+  background-color: #0D2C4A;
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: background-color 0.3s;
+  z-index: 10;
+}
+
+.scroll-to-top:hover {
+  background-color: #274b6e;
+}
+
+.footer-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  display: flex;
+}
+.bar-white { flex-grow: 1; background-color: #eee; }
+.bar-yellow { flex-basis: 30%; background-color: #F7D858; }
+
+/* Pastikan container punya position relative */
+.image-container {
+  position: relative;
+  /* Beri ukuran agar gambar tidak loncat saat loading */
+  width: 100%;
+  aspect-ratio: 4 / 3; /* Sesuaikan rasio ini dengan rasio gambar Anda */
+  border-radius: 25px;
+  overflow: hidden; /* Sembunyikan bagian gambar yang keluar dari border-radius */
+}
+
+/* Div baru yang berisi semua gambar */
+.gallery-slider {
+  width: 100%;
+  height: 100%;
+}
+
+/* Atur semua gambar agar saling menumpuk */
+.gallery-slider .team-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Pastikan gambar memenuhi container tanpa distorsi */
+  
+  /* Animasi */
+  opacity: 0; /* Semua gambar disembunyikan awalnya */
+  animation: imageFade 15s infinite; /* 15 detik total durasi untuk 3 gambar */
+}
+
+/* Beri jeda (delay) untuk setiap gambar agar muncul bergantian */
+.gallery-slider .team-photo:nth-child(2) {
+  animation-delay: 5s; /* Gambar kedua muncul setelah 5 detik */
+}
+.gallery-slider .team-photo:nth-child(3) {
+  animation-delay: 10s; /* Gambar ketiga muncul setelah 10 detik */
+}
+
+/* Keyframes untuk animasi fade */
+@keyframes imageFade {
+  0% { opacity: 0; }
+  17% { opacity: 1; } /* Muncul selama beberapa detik */
+  33% { opacity: 0; } /* Menghilang untuk memberi giliran ke gambar selanjutnya */
+  100% { opacity: 0; }
+}
+
+/* -- Media Query untuk Responsif -- */
+@media (max-width: 992px) {
+  .container1 {
+    flex-direction: column-reverse; /* Gambar di atas, teks di bawah */
+    gap: 80px;
+  }
+  .content-right {
+    width: 80%;
+    margin-top: 40px;
+  }
+  .section-title { font-size: 2.5rem; }
+  .curved-arrow-decoration { display: none; }
+  .year-badge { width: 140px; height: 140px; top: -50px; right: -50px;}
+  .year-badge .year { font-size: 3rem; }
+}
+
+@media (max-width: 576px) {
+  .about-section { padding: 80px 0; }
+  .section-title { font-size: 2rem; }
+  .year-badge { width: 100px; height: 100px; top: -30px; right: -30px;}
+  .year-badge .year { font-size: 2rem; }
+  .year-badge .org-name { font-size: 0.7rem; }
+}

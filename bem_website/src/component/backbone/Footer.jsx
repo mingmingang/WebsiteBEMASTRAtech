@@ -22,14 +22,12 @@ function Footer() {
         </div>
 
         <div className="footer-section links">
-          <h3 className="footer-title">Navigasi</h3>
+          <h3 className="footer-title">Halaman</h3>
           <ul className="about-text">
-            <li><a href="#">Beranda</a></li>
-            <li><a href="#">Tentang Kami</a></li>
-            <li><a href="#">Galeri</a></li>
-            <li><a href="#">Artikel</a></li>
-            <li><a href="#">Hubungi Kami</a></li>
-            <li><a href="#">Layanan</a></li>
+            <li><a href="/home">Beranda</a></li>
+            <li><a href="/tentang">Tentang Kami</a></li>
+            <li><a href="/divisi-kabinet">Kabinet Dharmatara</a></li>
+            <li><a href="/ormawa">Ormawa</a></li>
           </ul>
         </div>
 
@@ -50,7 +48,7 @@ function Footer() {
       </div>
       <div className="footer-bottom">
         <p>
-          © 2025 Badan Eksekutif Mahasiswa ASTRAtech. Dibuat dengan <span className="heart">♥</span> oleh medinfo.
+          © 2025 Badan Eksekutif Mahasiswa ASTRAtech. Dibuat dengan <span className="heart">♥</span> oleh Divisi Medinfo Kabinet Dharmatara.
         </p>
       </div>
     </footer>

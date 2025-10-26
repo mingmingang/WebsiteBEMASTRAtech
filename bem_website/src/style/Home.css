@@ -1,31 +1,133 @@
-
+/* 1. Pengaturan Kontainer Utama (Jendela) */
 .hero-section {
-  height: 80vh;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+  position: relative; /* Penting agar elemen anak bisa diposisikan secara absolut */
+  width: 100%;
+  height: 100vh; /* Tinggi section setinggi layar */
+  overflow: hidden; /* Menyembunyikan bagian slide yang berada di luar layar */
   display: flex;
-  align-items: center;
   justify-content: center;
-  text-align: center;
-  animation: fadeSlide  12s infinite ease-in-out;
-  transition: background-image 2s ease-in-out;
+  align-items: center;
+  color: white; /* Mengatur warna teks default untuk konten */
 }
 
-/* Slideshow dengan 3 gambar */
-@keyframes fadeSlide  {
-  0% {
-    background-image: linear-gradient(rgba(7, 63, 10, 0.6), rgba(159, 244, 172, 0.05)), url('../assets/all_teams.jpg');
-  }
-  33% {
-    background-image: linear-gradient(rgba(7, 63, 10, 0.6), rgba(159, 244, 172, 0.05)), url('../assets/ASTRAtech.jpg');
-  }
-  66% {
-    background-image: linear-gradient(rgba(7, 63, 10, 0.6), rgba(159, 244, 172, 0.05)), url('../assets/all_teams.jpg');
-  }
-  100% {
-    background-image: linear-gradient(rgba(7, 63, 10, 0.6), rgba(159, 244, 172, 0.05)), url('../assets/ASTRAtech.jpg');
-  }
+/* 2. Pengaturan Trek Animasi Background */
+.slider-track {
+  position: absolute; /* Mengeluarkan dari alur normal agar bisa jadi background */
+  top: 0;
+  left: 0;
+  width: 400%; /* Lebar total untuk 4 gambar (4 x 100%) */
+  height: 100%;
+  display: flex;
+  z-index: 1; /* Posisikan di lapisan bawah */
+
+  /* Menerapkan animasi geser ke kiri */
+  animation: slideAnimation 25s infinite ease-in-out; /* Durasi 25s, berulang, dengan efek ease */
+}
+
+/* 3. Pengaturan Setiap Slide */
+.slide {
+  width: 25%; /* Setiap slide memakan 1/4 dari lebar total trek */
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* 4. Terapkan Gambar dan Gradient ke Setiap Slide */
+.slide-1 {
+  background-image: linear-gradient(rgba(7, 63, 10, 0.6), rgba(159, 244, 172, 0.05)), url('../assets/all_teams.jpg');
+}
+.slide-2 {
+  background-image: linear-gradient(rgba(7, 63, 10, 0.6), rgba(159, 244, 172, 0.05)), url('../assets/all-teams-2.jpg');
+}
+.slide-3 {
+  background-image: linear-gradient(rgba(7, 63, 10, 0.6), rgba(159, 244, 172, 0.05)), url('../assets/all-teams-3.jpg');
+}
+.slide-4 {
+  background-image: linear-gradient(rgba(7, 63, 10, 0.6), rgba(159, 244, 172, 0.05)), url('../assets/all-teams-4.jpg');
+}
+
+
+/* 5. Keyframes untuk Animasi Geser */
+@keyframes slideAnimation {
+  0%   { transform: translateX(0%); }    /* Mulai di gambar 1 */
+  20%  { transform: translateX(0%); }    /* Jeda di gambar 1 */
+  25%  { transform: translateX(-25%); }  /* Bergeser ke gambar 2 */
+  45%  { transform: translateX(-25%); }  /* Jeda di gambar 2 */
+  50%  { transform: translateX(-50%); }  /* Bergeser ke gambar 3 */
+  70%  { transform: translateX(-50%); }  /* Jeda di gambar 3 */
+  75%  { transform: translateX(-75%); }  /* Bergeser ke gambar 4 */
+  95%  { transform: translateX(-75%); }  /* Jeda di gambar 4 */
+  100% { transform: translateX(0%); }    /* Kembali ke awal untuk loop */
+}
+
+
+/* 6. Pengaturan Konten di Atas Background */
+.hero-content {
+  position: relative; /* Pastikan konten tidak terpengaruh oleh posisi absolut track */
+  z-index: 2; /* Pastikan konten berada DI ATAS trek slider (z-index > 1) */
+  text-align: center;
+  padding: 20px;
+}
+
+/* === Gaya untuk konten Anda (tetap sama atau sesuaikan) === */
+.hero-logo {
+  width: auto;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 8vw, 5rem); /* Ukuran font responsif */
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+/* Gaya untuk tombol hero */
+.hero-button {
+  /* Warna */
+  background-color: #0c6b12; /* Warna hijau yang solid dan kuat */
+  color: white;  
+  font-style: italic;        /* Warna teks putih */
+  
+  /* Bentuk & Ukuran */
+  padding: 12px 28px;       /* Padding atas/bawah dan kiri/kanan agar terlihat seperti tombol */
+  border-radius: 50px;      /* Membuat sudut sangat bulat (bentuk pil) */
+  font-size: 1.2rem;        /* Sesuaikan ukuran font jika perlu */
+  font-weight: 600;
+  display: inline-block;    /* Penting! Agar background hanya seluas kontennya */
+  
+  /* Efek Tambahan */
+  margin-top: 1rem;         /* Memberi jarak dari elemen di atasnya */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Memberi sedikit bayangan agar menonjol */
+  text-transform: uppercase; /* Membuat teks menjadi kapital (opsional) */
+  letter-spacing: -1px;      /* Memberi sedikit jarak antar huruf (opsional) */
+  border: none;             /* Menghilangkan border default */
+  
+  /* Efek Hover (saat mouse di atasnya) */
+  transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+  background-color: #158a1d; /* Warna hijau sedikit lebih terang saat di-hover */
+  transform: translateY(-3px); /* Sedikit terangkat ke atas */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  cursor: pointer; /* Mengubah kursor menjadi tangan */
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px white;
+  color: transparent;
+}
+
+.highlight {
+  color: #aaffb6; /* Ganti dengan warna highlight Anda */
 }
 
 .video-section {
@@ -33,7 +135,7 @@
   padding: 80px 20px;
   text-align: center;
   color: white;
-  height: 120rem;
+  height: 80vh;
 
 }
 
@@ -224,10 +326,11 @@
   padding-left: 10px;
   background: #f9f9f9;
   text-align: center;
+  background-color: #0D584D;
 }
 
 .tentang-section:nth-child(even) {
-  background: linear-gradient(to left, #377567, #0D584D);;
+    background-color: #0D584D;
   background-image: url('../assets/bg2.png');
 }
 
@@ -431,6 +534,48 @@
     color: #E0E0E0; /* Warna putih gading agar lebih nyaman dibaca */
 }
 
+.video-section .section-description {
+  max-width: 800px; /* Agar teks tidak terlalu lebar */
+  margin: 1rem auto 2rem auto; /* Jarak atas, kiri-kanan auto (tengah), bawah */
+  text-align: center; /* Membuat teks di tengah */
+  color: white; /* Ganti dengan warna teks yang Anda inginkan */
+}
+
+/* Styling untuk Tombol "See More" di Video Section */
+.see-more-button {
+  /* Layout & Ukuran */
+  display: inline-flex;  /* <-- UBAH KE inline-flex AGAR BISA MENGATUR ALIGNMENT */
+  align-items: center;  /* <-- BARU: Membuat ikon dan teks sejajar di tengah secara vertikal */
+  gap: 0.75rem;         /* <-- BARU: Memberi jarak antara ikon dan teks */
+  margin-top: 2rem;
+  padding: 12px 30px;
+  
+  /* Tampilan */
+  background-color: #0c6b12; 
+  color: white;
+  text-decoration: none; 
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 50px;
+  border: none;
+  
+  /* Efek */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+/* Penyesuaian ukuran ikon jika perlu */
+.see-more-button .fa-youtube {
+  font-size: 1.5rem; /* Membuat ikon sedikit lebih besar dari teks */
+}
+
+.see-more-button:hover {
+  background-color: #158a1d; 
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  color: white;
+}
 /* --- Bagian Responsif --- */
 @media (max-width: 1200px) {
     .hero-section-2 .left-content img {

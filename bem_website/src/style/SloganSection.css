@@ -1,0 +1,126 @@
+.slogan-section {
+  position: relative;
+  min-height: 500px;
+  background-color: transparent;
+  background-size: cover;
+  background-position: center;
+  padding: 40px 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slogan-container {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr; /* Tiga kolom: kiri, tengah (lebih besar), kanan */
+  align-items: center;
+  justify-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1400px;
+}
+
+/* -- Kolom Kiri -- */
+.slogan-left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Teks rata kiri */
+}
+.vision-block, .mision-block {
+  padding: 10px 40px;
+  transform: skewX(-15deg); /* Membuat blok miring */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.vision-block {
+  background-color: #37755e; /* Hijau lebih soft */
+  margin-bottom: 5px;
+}
+.mision-block {
+  background-color: #047857; /* Hijau lebih pekat */
+}
+.vision-block h2, .mision-block h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  color: white;
+  transform: skewX(15deg); /* Meluruskan kembali teks */
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+.ampersand-logo {
+  position: absolute;
+  width: 90px;
+  top: 50%;
+  left: 70%;
+  transform: translateY(-50%) rotate(10deg);
+  z-index: 5;
+}
+.accent-lines {
+  position: absolute;
+  top: -20px;
+  left: 10px;
+  width: 70px;
+}
+
+
+/* -- Kolom Tengah -- */
+.slogan-center {
+  z-index: 3;
+}
+.main-logo {
+  max-width: 600px; /* Sesuaikan ukuran logo */
+  width: 100%;
+  animation: gentle-float 6s ease-in-out infinite;
+}
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(-10px); }
+  50% { transform: translateY(10px); }
+}
+
+/* -- Kolom Kanan -- */
+.slogan-right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.slogan-arrow {
+  width: 120px; /* Sesuaikan ukuran panah */
+}
+.slogan-arrow.top { transform: rotate(15deg); }
+.slogan-arrow.bottom { transform: rotate(-15deg); }
+
+.slogan-text-block { text-align: center; }
+.slogan-text-block h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  font-weight: 700;
+  color: white;
+  font-style: italic;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+.slogan-text-block p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: #e0e0e0;
+}
+
+
+/* -- Responsif untuk Mobile -- */
+@media (max-width: 992px) {
+  .slogan-section { min-height: auto; }
+  .slogan-container {
+    grid-template-columns: 1fr; /* Tumpuk semua kolom */
+    gap: 50px;
+  }
+  .slogan-center { order: -1; } /* Pindahkan logo ke atas */
+  .slogan-left { align-items: center; }
+}
+
+@media (max-width: 576px) {
+  .main-logo { max-width: 250px; }
+  .ampersand-logo { width: 70px; left: 80%; }
+}

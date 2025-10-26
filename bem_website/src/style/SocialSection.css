@@ -1,0 +1,113 @@
+/* Mengatur font dasar (opsional, tapi disarankan) */
+body {
+  font-family: 'Poppins', sans-serif; /* Ganti dengan font yang Anda gunakan */
+}
+
+/* Wadah utama untuk kedua elemen */
+.social-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem; /* Jarak antara tombol hashtag dan bar sosial media */
+  padding: 2rem 1rem;
+}
+
+/* 1. Tombol Hashtag */
+.hashtag-button {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid #0c6b12;
+  color: #0c6b12;
+  padding: 8px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Bar Media Sosial Utama */
+.social-bar {
+  display: flex;
+  max-width: 900px;
+  width: 90%;
+  border-radius: 50px; /* Membuat seluruh bar berbentuk pil */
+  overflow: hidden;    /* Ini KUNCINYA! agar bagian dalam tidak keluar dari radius */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Bagian Kiri (Label Hijau) */
+.social-label {
+  background-color: #3A5A40; /* Warna hijau tua yang mirip */
+  color: white;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: bold;
+  white-space: nowrap; /* Mencegah teks pindah baris */
+}
+
+.social-label .arrow {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+/* Bagian Kanan (Area Link Putih) */
+.social-links {
+  flex-grow: 1; /* Memastikan area ini memenuhi sisa ruang */
+  background-color: white;
+  display: flex;
+  justify-content: space-around; /* Menyebar grup link secara merata */
+  align-items: center;
+  padding: 10px 20px;
+  gap: 2rem;
+  flex-wrap: wrap; /* Agar responsif jika layar kecil */
+}
+
+/* Setiap grup link (ikon + teks) */
+.link-group {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.link-group span {
+  color: #0c6b12;
+    font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Styling untuk setiap ikon */
+.social-icon {
+  color: #3A5A40; /* Warna hijau yang sama dengan label */
+  font-size: 1.8rem; /* Ukuran ikon */
+  text-decoration: none;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Efek hover untuk ikon */
+.social-icon:hover {
+  transform: scale(1.15); /* Sedikit membesar saat disentuh mouse */
+  color: #588157;       /* Warna hijau sedikit lebih cerah */
+}
+
+
+
+/* === Bagian untuk membuat responsif di layar kecil === */
+@media (max-width: 768px) {
+  .social-bar {
+    flex-direction: column;
+    width: 95%;
+  }
+
+  .social-links {
+    justify-content: center;
+    padding: 20px;
+    gap: 1.5rem;
+  }
+  
+  .link-group {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+}

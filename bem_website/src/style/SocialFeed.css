@@ -1,0 +1,123 @@
+/* -- Pengaturan Section -- */
+.social-feed-section {
+  padding: 100px;
+  background-color: #1a3a30; /* Hijau sangat gelap */
+  overflow: hidden; /* Penting untuk slider */
+}
+.section-title-white, .section-subtitle-white {
+  text-align: center;
+  color: #ffffff;
+}
+.section-title-white {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.section-title-white::after {
+  content: ''; display: block; width: 60px; height: 3px;
+  background: white; margin: 15px auto 0;
+}
+.section-subtitle-white {
+  font-family: 'Poppins', sans-serif;
+  max-width: 600px;
+  margin: 15px auto 50px;
+  color: #e0e0e0;
+  opacity: 0.9;
+}
+
+/* -- Slider & Card Styling -- */
+.mySwiper {
+  width: 100%;
+  padding: 10px 10px 50px 10px; /* Padding bawah untuk paginasi */
+}
+
+.insta-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Membuat kartu selalu persegi */
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  transition: transform 0.4s ease;
+}
+.insta-card:hover {
+  transform: translateY(-10px);
+}
+
+.insta-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(80%) brightness(0.9);
+  transition: all 0.5s ease;
+}
+.insta-card:hover img {
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1.05);
+}
+
+.card-overlay2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%); /* Dibuat sedikit lebih gelap merata */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  
+  /* 1. Atur overlay menjadi flex container yang terpusat */
+  display: flex;
+  align-items: center;       /* <--- DIUBAH: Pusatkan secara vertikal */
+  justify-content: center;   /* <--- BARU: Pusatkan secara horizontal */
+}
+.insta-card:hover .card-overlay2 {
+  opacity: 1;
+}
+
+.card-hover-content {
+  color: white;
+  transform: translateY(15px);
+  opacity: 0;
+  transition: all 0.4s ease 0.1s;
+  
+  /* 2. Jadikan konten ini juga flex container vertikal */
+  display: flex;
+  flex-direction: column;    /* <--- BARU: Susun item ke bawah (ikon di atas, teks di bawah) */
+  align-items: center;       /* <--- BARU: Pusatkan item di dalamnya (ikon & teks) */
+  text-align: center;        /* <--- BARU: Pastikan teks rata tengah jika lebih dari 1 baris */
+  padding: 20px;             /* <--- BARU: Beri ruang agar tidak menempel di tepi */
+}
+
+/* ... sisa kode tetap sama ... */
+.insta-card:hover .card-hover-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+.insta-icon {
+  font-size: 2.5rem; /* Sedikit diperbesar */
+  margin-bottom: 15px; /* Jarak ke teks */
+}
+.card-hover-content p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* -- Menyesuaikan Navigasi & Paginasi Swiper -- */
+.swiper-button-next, .swiper-button-prev {
+  color: #ffffff !important;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+.swiper-button-next:hover, .swiper-button-prev:hover {
+  opacity: 1;
+}
+.swiper-pagination-bullet {
+  background: rgba(255,255,255,0.5) !important;
+}
+.swiper-pagination-bullet-active {
+  background: #ffffff !important;
+}

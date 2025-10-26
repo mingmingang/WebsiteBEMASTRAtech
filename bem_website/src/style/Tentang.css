@@ -1,5 +1,5 @@
-.tentang-section {
-  background-image: url('../assets/bg3.png');
+.tentang-section1 {
+  background-color: #377567;  background-image: url('../assets/bg3.png');
   background-size: cover;
   background-position: center;
   color: white;
@@ -93,7 +93,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 40px;
+  gap: 50px;
 }
 
 .misi-item {

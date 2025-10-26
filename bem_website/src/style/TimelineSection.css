@@ -1,0 +1,175 @@
+/* -- Pengaturan Section & Layout -- */
+.timeline-section-new {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  min-height: 80vh;
+  font-family: 'Poppins', sans-serif;
+}
+.calendar-pane {
+  background-color: #ffffff;
+  padding: 50px 70px;
+}
+.events-pane {
+  background-color: #37755e; /* Warna hijau tua */
+  padding: 50px;
+  display: flex;
+  align-items: flex-start; /* Konten mulai dari atas */
+  justify-content: center;
+}
+
+/* -- Konten Kolom Kiri -- */
+.timeline-header-new h1 {
+  font-size: 3rem; font-weight: 700; color: #1E293B; line-height: 1;
+}
+.timeline-header-new p {
+  font-size: 1.5rem; color: #475569; margin-bottom: 20px;
+}
+.timeline-header-new p::after {
+  content: ''; display: block; width: 60px; height: 3px;
+  background-color: #1E293B; margin-top: 15px;
+}
+.filter-bar-new input {
+  width: 100%; background-color: #334155; color: #cbd5e1;
+  border: none; border-radius: 8px; padding: 14px 20px;
+  font-size: 1rem; margin-bottom: 30px;
+}
+.filter-bar-new input::placeholder { color: #94a3b8; }
+
+/* -- Override react-calendar -- */
+.custom-calendar-new {
+  /* INI BAGIAN PALING PENTING */
+  width: 100% !important;
+  max-width: none !important; /* <-- INI KUNCINYA! Menonaktifkan batasan 350px */
+  border: none !important;    /* Menghilangkan border default */
+  background: none !important; /* Menghilangkan background default */
+  font-family: 'Poppins';
+}
+
+/* Navigasi (Bulan & Panah) */
+.custom-calendar-new .react-calendar__navigation {
+  display: flex; height: 50px; margin-bottom: 20px;
+  background-color: #37755e; border-radius: 12px;
+}
+.custom-calendar-new .react-calendar__navigation button {
+  min-width: 50px; background: none; border: none; font-size: 1.5rem;
+  color: white; cursor: pointer;
+}
+.custom-calendar-new .react-calendar__navigation__label {
+  color: white; font-weight: 600; font-size: 1.1rem;
+}
+
+/* Nama Hari (Mon, Tue...) */
+.custom-calendar-new .react-calendar__month-view__weekdays {
+  text-align: center;
+}
+.custom-calendar-new .react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+  border-bottom: 1px dotted #94a3b8;
+  font-weight: 500;
+  color: #64748b;
+}
+
+/* Kotak Tanggal */
+.custom-calendar-new .react-calendar__tile {
+  display: flex; align-items: center; justify-content: center;
+  height: 60px; background: none; border: none;
+  font-size: 0.9rem; color: #334155;
+  border-radius: 8px; /* Tambahkan radius agar saat di-hover terlihat */
+}
+
+/* Tanggal di luar bulan ini */
+.custom-calendar-new .react-calendar__month-view__days__day--neighboringMonth {
+  color: #cbd5e1;
+}
+/* Efek Hover */
+.custom-calendar-new .react-calendar__tile:enabled:hover,
+.custom-calendar-new .react-calendar__tile:enabled:focus {
+  background-color: #f1f5f9;
+}
+/* Tanggal Aktif/Terpilih */
+.custom-calendar-new .react-calendar__tile--active {
+  background: #01751c !important; color: white !important; font-weight: 700;
+}
+/* Tanggal hari ini */
+.custom-calendar-new .react-calendar__tile--now {
+  background: #e2e8f0;
+}
+
+/* Tanggal dengan Acara */
+.custom-calendar-new .react-calendar__tile.has-event {
+  color: #dc2626; /* Merah */
+  font-weight: 700;
+}
+
+/* -- Konten Kolom Kanan -- */
+.events-list-wrapper { width: 100%; }
+.event-card-new, .no-events-message {
+  background: white; border-radius: 16px; padding: 30px;
+  margin-bottom: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+.event-card-new h4 {
+  font-size: 1.25rem; font-weight: 600; color: #1E293B; margin-bottom: 10px;
+}
+.event-card-new p, .no-events-message p {
+  color: #475569; line-height: 1.6;
+}
+
+.custom-calendar-new .react-calendar__tile.event-day {
+  background: #ffff41; /* Warna pink muda sebagai dasar */
+  color: #de0016; /* Warna teks merah tua */
+  font-weight: bold;
+}
+
+/* Acara 1 hari saja (semua sudut tumpul) */
+.custom-calendar-new .react-calendar__tile.single-day {
+  border-radius: 8px;
+}
+
+/* Bagian tengah rentang (tidak ada sudut tumpul) */
+.custom-calendar-new .react-calendar__tile.range-middle {
+  border-radius: 0;
+}
+
+/* Bagian awal rentang (tumpul di kiri) */
+.custom-calendar-new .react-calendar__tile.range-start {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Bagian akhir rentang (tumpul di kanan) */
+.custom-calendar-new .react-calendar__tile.range-end {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* CSS baru untuk kartu acara di kanan */
+.event-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.event-card-header h4 {
+  margin-bottom: 0; /* Hapus margin bawaan */
+}
+.event-date-range {
+  background-color: #e2e8f0;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* -- Responsive -- */
+@media (max-width: 1024px) {
+  .timeline-section-new { grid-template-columns: 1fr; }
+  .calendar-pane { padding: 40px; }
+  .events-pane { padding: 40px; min-height: 300px;}
+  .timeline-header-new h1 { font-size: 2.5rem; }
+  .timeline-header-new p { font-size: 1.25rem; }
+}

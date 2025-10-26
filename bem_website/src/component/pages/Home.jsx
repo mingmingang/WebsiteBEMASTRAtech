@@ -1,55 +1,44 @@
-import React from 'react';
-import '../../style/Home.css';
-import logoBem from "../../assets/logo_bem.png";
+import React from "react";
+import "../../style/Home.css"; // Tetap impor CSS utama di sini
+
+// Impor komponen-komponen yang sudah dipecah
+import HeroSection from "../part/HeroSection";
+import TentangSection from "../part/TentangSection";
+import VideoSection from "../part/VideoSection";
+import AboutSection from "../part/VisiMisi";
+import ProgramSection from "../part/ProgramSection";
+import WelcomeSpeechSection from "../part/WelcomeSpeechSection";
+import TimelineSection from "../part/TimelineSection";
+import SocialFeed from "../part/SocialFeed";
+import AnimatedSection from "../part/AnimatedSection";
 
 function Home() {
   return (
     <>
-      {/* --- HERO SECTION --- */}
-      <section className="hero-section">
-        <div className="hero-content">
-          <img src={logoBem} alt="Logo BEM ASTRAtech" className="hero-logo" />
-          <p className="hero-subtitle">BEM ASTRAtech 2025</p>
-          <h1 className="hero-title">
-            <span className="text-outline">"KABINET</span> <span className="highlight">DHARMATARA"</span>
-          </h1>
-        </div>
-      </section>
-
-      {/* --- TENTANG SECTION --- */}
-      <section className="tentang-section">
-        <div className="container">
-          <h2 className="section-title">Halo Insan <span>ASTRAtech</span> !</h2>
-          <p className="section-description">
-            Kalian dapat menemukan informasi terbaru mengenai <b>BEM ASTRAtech</b> pada halaman ini.
-          </p>
-          <p className="section-description">
-            Kami akan terus berkembang dan berevolusi dalam menjalankan fungsi eksekutif di tingkat pusat
-            untuk melayani dan menjembatani mahasiswa dengan pihak kampus serta instansi terkait.
-            Semua itu dilaksanakan melalui program kerja tahunan dan tugas harian yang berorientasi pada
-            kemajuan mahasiswa ASTRAtech.
-          </p>
-          <p className="section-hashtag">#BEMASTRAtech</p>
-        </div>
-      </section>
-
-      {/* --- VIDEO PROFILE SECTION --- */}
-      <section className="video-section">
-        <div className="video-container">
-          <h2 className="section-title">Video Profile <span>BEM ASTRAtech</span></h2>
-          <div className="video-wrapper">
-            <iframe width="100%"
-              height="480" 
-              src="https://www.youtube.com/embed/EaeKid9mWFY?si=wUgcvpSuRSW4t4UL" 
-              title="YouTube video player" 
-              frameborder="0" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-              referrerpolicy="strict-origin-when-cross-origin" 
-              allowfullscreen>
-            </iframe>
-          </div>
-        </div>
-      </section>
+    <AnimatedSection>
+      <HeroSection />
+      </AnimatedSection>
+      <AnimatedSection delay={0.4}>
+      <WelcomeSpeechSection/>
+      </AnimatedSection>
+       <AnimatedSection delay={0.4}>
+      <TentangSection />
+      </AnimatedSection>
+       <AnimatedSection delay={0.4}>
+      <VideoSection />
+      </AnimatedSection>
+      <AnimatedSection delay={0.4}>
+      <AboutSection/>
+      </AnimatedSection>
+      <AnimatedSection delay={0.4}>
+      <ProgramSection/>
+      </AnimatedSection>
+       <AnimatedSection delay={0.4}>
+      <TimelineSection/>
+      </AnimatedSection>
+      <AnimatedSection delay={0.4}>
+      <SocialFeed/>
+      </AnimatedSection>
     </>
   );
 }

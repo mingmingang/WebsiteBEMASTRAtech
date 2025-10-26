@@ -1,6 +1,6 @@
 /* src/components/Footer/Footer.css */
 .footer-container {
-    background: linear-gradient(to right, rgba(84, 191, 132, 0.5), rgba(0, 133, 79, 0.5));
+      background:  linear-gradient(to right, #377567, #0D584D);
     color: white;
     padding: 60px 20px 20px 20px;
 }

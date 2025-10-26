@@ -1,0 +1,170 @@
+/* -- Pengaturan Section -- */
+.team-section-clean {
+  background-color: transparent; /* Latar belakang putih */
+  font-family: 'Poppins', sans-serif;
+}
+.team-section-clean .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* -- Judul Utama -- */
+.team-main-title {
+  font-size: clamp(2.5rem, 8vw, 4rem); /* Ukuran font responsif */
+  font-weight: 900;
+  color: white; /* Hijau sangat gelap untuk teks */
+  text-align: center;
+  margin-bottom: 20px;
+}
+.team-main-title .highlight-block {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+/* Efek blok highlight di belakang teks */
+.team-main-title .highlight-block::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: -5px;
+  right: -5px;
+  height: 40%;
+  background-color: #54BF84; /* Hijau terang sebagai highlight */
+  z-index: -1;
+  border-radius: 4px;
+}
+
+/* Judul Sub-divisi */
+.division-subtitle {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 40px;
+    letter-spacing: -1px;
+}
+.division-container {
+  margin-bottom: 60px;
+}
+
+/* Penting: Beri lebar pada setiap kartu */
+.team-card2 {
+  flex-shrink: 0; /* Mencegah kartu menyusut */
+  width: 320px;   /* Atur lebar kartu. Sesuaikan angka ini jika perlu */
+  /* Gaya kartu lainnya tetap sama... */
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.team-card2:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+}
+
+/* === BAGIAN YANG DIPERBAIKI === */
+.member-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Pastikan properti ini ada */
+  transition: transform 0.4s ease;
+}
+/* ============================ */
+
+.team-card2:hover .member-photo {
+  transform: scale(1.05);
+}
+
+
+.team-slider-wrapper {
+  padding: 10px 10px 50px 10px !important; /* Ruang untuk panah & paginasi */
+  margin: 0 -10px; /* Kompensasi padding */
+}
+
+/* Kartu Tim (Nama kelas diubah agar lebih spesifik) */
+.team-card2 {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: grab;
+}
+.team-card2:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+}
+
+/* Foto dan Overlay (tetap sama) */
+.member-photo {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.team-card2:hover .member-photo { transform: scale(1.05); }
+
+/* ... sisa gaya kartu, overlay, dan teks Anda tetap sama ... */
+.card-overlay {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.7) 100%);
+    padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    color: white;
+}
+.member-position h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 700; line-height: 1.1;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+}
+.highlight-text {
+    background-color: #aaffb6;
+    color: #1a3a30;
+    padding: 0 8px; border-radius: 4px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+.member-info {
+    text-align: right;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+.member-name { font-weight: 600; font-size: 1.1rem; }
+.member-major { font-size: 0.9rem; opacity: 0.9; }
+
+
+/* Styling untuk Panah Navigasi Swiper */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #1a3a30 !important; /* Warna panah */
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  width: 44px !important;
+  height: 44px !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background-color: white;
+  transform: scale(1.1);
+}
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 1rem !important;
+  font-weight: 900 !important;
+}
+
+/* Styling untuk Titik Paginasi Swiper */
+.swiper-pagination-bullet {
+  background: #cccccc !important;
+  width: 10px !important;
+  height: 10px !important;
+  opacity: 1 !important;
+}
+.swiper-pagination-bullet-active {
+  background: #f3f300 !important; /* Warna hijau gelap untuk titik aktif */
+}

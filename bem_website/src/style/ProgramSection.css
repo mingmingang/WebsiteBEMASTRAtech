@@ -1,0 +1,185 @@
+/* -- Pengaturan Section -- */
+.program-section {
+  background-image: url('../assets/bg3.png');
+  padding: 80px 20px;
+  text-align: center;
+  color: white;
+  height: auto;
+}
+
+.program-section .section-title {
+  font-family: 'Poppins', serif;
+  color: white;
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+}
+/* override warna title span jika ada konflik dari css lain*/
+.program-section .section-title span { color: #0D2C4A; }
+
+/* -- Grid untuk Kartu -- */
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* -- Gaya Kartu Standar -- */
+.program-card {
+  position: relative;
+  height: 500px;
+  border-radius: 16px;
+  overflow: hidden;
+  color: white;
+  text-decoration: none;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  
+  /* Filter hitam putih untuk gambar background */
+  filter: grayscale(100%);
+}
+
+.program-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  filter: grayscale(0%); /* Warna kembali normal saat hover */
+}
+
+/* Overlay gelap di atas gambar untuk readability */
+.card-overlay1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.8) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Konten yang terlihat di awal */
+.card-content-default {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.icon-container {
+  background-color: rgba(253, 249, 233, 0.9);
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 15px;
+}
+.icon-container i {
+  color: #333;
+  font-size: 2.2rem;
+}
+.program-card h3 {
+  font-family: 'Poppins', serif;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+/* Konten yang muncul saat hover */
+.card-content-hover {
+  position: absolute;
+  padding : 20px;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.card-content-hover p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Efek saat Hover di Kartu Standar */
+.program-card:hover .card-content-default {
+  opacity: 0;
+  transform: translateY(0px);
+}
+.program-card:hover .card-content-hover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -- Gaya Kartu Spesial (Biru) -- */
+.special-card {
+  background: #3c546f;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  filter: none; /* Hilangkan filter grayscale */
+}
+.special-card h3 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 15px;
+  font-size: 1.6rem;
+}
+.special-card p {
+  font-family: 'Poppins', sans-serif;
+  color: #e0e0e0;
+  line-height: 1.7;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+}
+.learn-more-btn {
+  background-color: transparent;
+  color: white;
+  border: 1px solid white;
+  border-radius: 50px;
+  padding: 10px 25px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+.learn-more-btn:hover {
+  background-color: white;
+  color: #3c546f;
+}
+
+.section-description {
+  max-width: 800px; /* Agar teks tidak terlalu lebar */
+  margin: 1rem auto 2rem auto; /* Jarak atas, kiri-kanan auto (tengah), bawah */
+  text-align: center; /* Membuat teks di tengah */
+  color: white; /* Ganti dengan warna teks yang Anda inginkan */
+}
+
+
+.details-btn {
+  /* Layout & Ukuran */
+  display: inline-block;
+  margin-top: 20px; /* Jarak dari deskripsi di atasnya */
+  padding: 8px 20px;
+  
+  /* Tampilan */
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50px;
+  
+  /* Efek */
+  transition: all 0.3s ease;
+}
+
+.details-btn:hover {
+  background-color: white;
+  color: #1a3a30; /* Warna gelap agar kontras dengan background putih */
+  border-color: white;
+  transform: scale(1.05);
+}
